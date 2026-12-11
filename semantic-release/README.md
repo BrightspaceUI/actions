@@ -53,7 +53,6 @@ Options:
 * `GITHUB_TOKEN`: Token to use to update version in 'package.json' and create GitHub release -- see section below on the release token for more details
 * `MINOR_RELEASE_WITH_LMS` (default: `false`): Automatically perform a minor release whenever the LMS release changes (requires `aws-access-key-id`, `aws-secret-access-key` and `aws-session-token` to be passed)
 * `NPM` (default: `false`): Whether or not to release as an NPM package (see "NPM Package Deployment" below for more info)
-* `NPM_TOKEN` (optional if `NPM` is `false` or publishing to CodeArtifact): Token to publish to NPM (see "NPM Package Deployment" below for more info)
 
 Outputs:
 * `VERSION`: will contain the new version number if a release occurred, empty otherwise
@@ -87,27 +86,9 @@ In your release workflow, ensure that prior to running the `semantic-release` st
 
 ### NPM
 
-Simply pass through the `NPM_TOKEN` secret.
+Publishing to NPM uses [OIDC trusted publishing](https://docs.npmjs.com/trusted-publishers). NPM tokens are not supported.
 
-```yml
-- name: Semantic Release
-  uses: BrightspaceUI/actions/semantic-release@main
-    with:
-      NPM: true
-      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-```
-
-`NPM_TOKEN` is available as a shared organization secret in the `Brightspace`, `BrightspaceUI`, `BrightspaceUILabs` and `BrightspaceHypermediaComponents` organizations.
-
-If your package is being published under the `@brightspace-ui` or `@brightspace-ui-labs` NPM organizations, ensure that it has the proper configuration in its `package.json`:
-
-```json
-"publishConfig": {
-  "access": "public"
-}
-```
-
-Also ensure that `"private": true` is not present.
+This requires setup in `NPM` itself, so please reach out to discuss in `#web-platform` if you need to add a new package to our public NPM account.
 
 ## Triggering a Release
 
